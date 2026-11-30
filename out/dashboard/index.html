@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Radar — Pre-Token Launch Rankings</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>Token Radar</h1>
+    <div class="meta">Model: <span id="modelVersion">radar-3</span> · As of: <span id="asOf"></span> · Source: <span id="source"></span></div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="board" aria-selected="true">Pre-Token Radar</button>
+    <button role="tab" data-tab="live" aria-selected="false">Live Tokens</button>
+  </nav>
+  <main>
+    <section id="boardPanel" role="tabpanel">
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search protocols…" aria-label="Search protocols">
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All Categories</option>
+        </select>
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="all">All</option>
+          <option value="watchlist">Watchlist</option>
+          <option value="early">Early Radar</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table id="boardTable">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Protocol</th>
+              <th scope="col">Category</th>
+              <th scope="col">Chains</th>
+              <th scope="col">TVL</th>
+              <th scope="col">7d Δ</th>
+              <th scope="col">Implied Value</th>
+              <th scope="col">Badges</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="livePanel" role="tabpanel" hidden>
+      <div class="table-wrap">
+        <table id="liveTable">
+          <thead>
+            <tr>
+              <th scope="col">Protocol</th>
+              <th scope="col">Category</th>
+              <th scope="col">Chains</th>
+              <th scope="col">TVL</th>
+              <th scope="col">Market Cap</th>
+              <th scope="col">7d Δ</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <aside id="detail" class="drawer" role="dialog" aria-label="Protocol detail" hidden>
+    <button class="drawer-close" aria-label="Close detail">×</button>
+    <div class="drawer-content"></div>
+  </aside>
+  <footer>
+    <p>Token Radar v3 — Built for make.fun token-radar-01</p>
+  </footer>
+  <script src="data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
